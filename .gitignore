@@ -1,14 +1,22 @@
 # Secrets (N7)
 .env
-.env.example
 secrets/*
 !secrets/README.md
 
 # Candidate data must never be committed (N14)
 sample-cvs/
 uploads/
+backend/storage/
+# Face models of the identity check (F7): downloaded by scripts/download_face_models.py
+backend/models/
 *.db
 *.sqlite
+*.sqlite3
+# Database exports and backups (they hold real data)
+*.sql
+*.dump
+# Zipped copies of the project
+*.zip
 
 # Python
 __pycache__/
@@ -16,7 +24,9 @@ __pycache__/
 .pytest_cache/
 .venv/
 venv/
-
+Claude outputs/
+# AI assistant notes (kept on this computer only)
+CLAUDE.md
 # Node
 node_modules/
 dist/
@@ -25,3 +35,7 @@ dist/
 .vscode/
 .idea/
 .DS_Store
+
+# Log files
+logs/
+*.log
